@@ -1,0 +1,58 @@
+
+name: Atualizar tarifas de energia
+
+on:
+  schedule:
+    - cron: '15 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: atualizacao-tarifaria
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar arquivos do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Atualizar dados tarifarios
+        run: python atualizar.py
+
+      - name: Validar JSON
+        run: python -m json.tool dados.json > /dev/null
+
+      - name: Salvar atualizacao
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualizacao automatica das tarifas"
+            git push
+          fi
+
+      - name: Preparar arquivos do aplicativo
+        run: |
+          mkdir -p public
+          cp *.html *.js *.json *.png *.svg public/
+
+      - name: Enviar arquivos para publicacao
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Publicar aplicativo atualizado
+        uses: actions/deploy-pages@v4

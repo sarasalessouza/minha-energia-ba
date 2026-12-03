@@ -6,8 +6,11 @@
       "fonte": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/dezembro-tera-bandeira-tarifaria-verde"
     }
   },
-  "ultima_tentativa": null,
-  "erros": [],
+  "ultima_tentativa": "2026-12-03T04:22:15.923070+00:00",
+  "erros": [
+    "<urlopen error timed out>",
+    "Fio B: <urlopen error timed out>"
+  ],
   "tarifas": [
     {
       "campo": "te",

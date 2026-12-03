@@ -1,0 +1,54 @@
+{
+  "bandeiras": {
+    "2026-12": {
+      "valor": 0,
+      "nome": "Verde",
+      "fonte": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/dezembro-tera-bandeira-tarifaria-verde"
+    }
+  },
+  "ultima_tentativa": null,
+  "erros": [],
+  "tarifas": [
+    {
+      "campo": "te",
+      "valor": 0.25765,
+      "inicio": "2026-04-22",
+      "fim": "2027-04-21",
+      "fonte": "https://www.neoenergia.com/documents/d/bahia/01_neoenergia-coelba_tarifas-de-energia-eletrica_abr2026_reh_n-3-578_grupo-b?download=true"
+    },
+    {
+      "campo": "tusd",
+      "valor": 0.62008,
+      "inicio": "2026-04-22",
+      "fim": "2027-04-21",
+      "fonte": "https://www.neoenergia.com/documents/d/bahia/01_neoenergia-coelba_tarifas-de-energia-eletrica_abr2026_reh_n-3-578_grupo-b?download=true"
+    },
+    {
+      "campo": "tip",
+      "valor": 0.48275,
+      "inicio": "2026-04-22",
+      "fim": "2027-04-21",
+      "fonte": "https://www.neoenergia.com/documents/d/bahia/01_neoenergia-coelba_tarifas-de-energia-eletrica_abr2026_reh_n-3-578_grupo-b?download=true"
+    }
+  ],
+  "tributos": {
+    "2025-10": {
+      "icms": 0.205,
+      "pis": 0.0129,
+      "cofins": 0.0595,
+      "fonte": "Fatura emitida pela Neoenergia Coelba — 2025-10"
+    },
+    "2025-11": {
+      "icms": 0.205,
+      "pis": 0.0124,
+      "cofins": 0.057,
+      "fonte": "Fatura emitida pela Neoenergia Coelba — 2025-11"
+    },
+    "2026-11": {
+      "icms": 0.205,
+      "pis": 0.0117,
+      "cofins": 0.0538,
+      "fonte": "Fatura emitida pela Neoenergia Coelba — 2026-11"
+    }
+  }
+}

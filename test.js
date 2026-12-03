@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict'),{calcular}=require('./motor');for(const k of [0,30,50,100,150,200,300,500,1000]){const r=calcular(k,30,.25765,.62008,null,null,null,null,null,null);assert.equal(r.q,Math.max(k,30));assert(r.partial);assert.equal(r.taxes,null)}const r=calcular(300,30,.25765,.62008,null,null,null,null,null,null);assert.equal(r.total,263.32);const s=calcular(100,30,1,0,0,.2,.01,.04,0,0);assert.equal(s.total,131.58);assert(!s.partial);console.log('11 cenários aprovados (teste unitário; tributos sintéticos apenas no teste).');
+const {calcularSolar}=require('./motor.js');
+const assertSolar=require('node:assert/strict');
+let solar=calcularSolar(500,400,null,null,null,null,null,null,.5,.1);
+assertSolar.equal(solar.saldo,100);assertSolar.equal(solar.rows[6][5],50);assertSolar.equal(solar.partial,true);
+solar=calcularSolar(100,200,10,20,0,.2,.01,.04,.5,.1,0,0,true);
+assertSolar.equal(solar.saldo,0);assertSolar.equal(solar.partial,false);assertSolar.equal(solar.total,89.47);
+console.log('Testes GD aprovados');
+const {projetarCreditos}=require('./creditos');
+assert.deepEqual(projetarCreditos([{kwh:100,expira:'2027-02'},{kwh:200,expira:'2028-01'}],150,'2027-01',2),[{mes:'2027-01',usado:150,vencido:0,saldo:150},{mes:'2027-02',usado:150,vencido:0,saldo:0}]);
+assert.equal(projetarCreditos([{kwh:100,expira:'2027-01'}],50,'2027-01',1)[0].vencido,100);
+assert.throws(()=>projetarCreditos([{kwh:-1,expira:'2027-01'}],50,'2027-01'));
+console.log('3 testes de créditos aprovados');
+const {tarifaMes,fioGD}=require('./auto');const d6=require('./dados.json');require('assert').strictEqual(tarifaMes(d6,'2026-11','tip'),.48275);require('assert').strictEqual(tarifaMes(d6,'2026-04','tip'),null);require('assert').strictEqual(fioGD(100,'2026-11',.4),24);require('assert').strictEqual(fioGD(100,'2029-01',.4),null);console.log('4 testes adicionais OK');
+const {cosipFaixa}=require('./auto');assert.equal(cosipFaixa(60),0);assert.equal(cosipFaixa(164),null);assert.equal(cosipFaixa(290),.0803);assert.equal(Math.round(1000*.48275*cosipFaixa(290)*100)/100,38.76);assert.equal(cosipFaixa(2001),.44);console.log('5 testes COSIP aprovados');
+const {tributosMes}=require('./tributos');
+assert.equal(tributosMes(d6,'2026-11').estimado,false);
+assert.equal(tributosMes(d6,'2026-12').estimado,true);
+assert.equal(tributosMes(d6,'2026-12').pis,.0117);
+assert.equal(tributosMes(d6,'2024-01').pis,null);
+const t=tributosMes(d6,'2026-12');const ex=calcular(400,30,.25765,.62008,0,t.icms,t.pis,t.cofins,.48275,.1058);assert(!ex.partial);console.log(ex.total,ex.rows);
+
+const {calcular60}=require('./motor');
+assert.deepEqual(calcular60(ex),{base:351.09,reduzido:210.65,outros:moneyTest(ex.total-351.09),total:moneyTest(ex.total-351.09+210.65),partial:false});
+function moneyTest(x){return Math.round(x*100)/100}
+assert.equal(calcular60(r).total,null);
+assert.equal(calcular60(null),null);
+const withDiscount=calcular(100,30,1,0,0,0,0,0,0,0,10,5);assert.equal(calcular60(withDiscount).total,65);
+assert.equal(calcular60(solar).total,77.47);
+console.log('5 testes da regra 60% aprovados',calcular60(ex));

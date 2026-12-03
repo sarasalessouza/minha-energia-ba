@@ -8,25 +8,30 @@ on:
 
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 
 concurrency:
-  group: atualizacao-tarifaria
+  group: pages
   cancel-in-progress: false
 
 jobs:
   atualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Baixar arquivos do repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
 
       - name: Atualizar dados tarifarios
         run: python atualizar.py
@@ -48,11 +53,32 @@ jobs:
         run: |
           mkdir -p public
           cp *.html *.js *.json *.png *.svg public/
+          ls -la public/
 
       - name: Enviar arquivos para publicacao
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: public
+          retention-days: 1
 
+  publicar:
+    needs: atualizar
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Publicar aplicativo atualizado
+        id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages

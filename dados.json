@@ -351,7 +351,7 @@
       "fonte": "https://dadosabertos.aneel.gov.br/dataset/7f43a020-6dc5-44b8-80b4-d97eaa94436c/resource/0591b8f6-fe54-437b-b72b-1aa2efd46e42/download/bandeira-tarifaria-acionamento.csv"
     }
   },
-  "ultima_tentativa": "2026-12-07T23:51:25.706695+00:00",
+  "ultima_tentativa": "2026-12-08T21:57:46.846544+00:00",
   "erros": [
     "Fio B: HTTP Error 404: NOT FOUND"
   ],
